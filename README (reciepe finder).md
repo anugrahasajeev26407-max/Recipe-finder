@@ -6,13 +6,6 @@ A responsive Recipe Finder Dashboard built with vanilla HTML, CSS and JavaScript
 
 ---
 
-## 🌐 Live Demo
-
-[Click here to view the live project](https://yourusername.github.io/recipe-finder/)
-
-> Replace `yourusername` with your actual GitHub username after deploying.
-
----
 
 ## 📸 Features
 
@@ -44,10 +37,10 @@ No frameworks. No libraries. No build tools — pure vanilla web technologies.
 
 ```
 recipe-finder/
-├── index.html    # Main HTML structure
-├── style.css     # All styling and animations
-├── script.js     # Recipe data, filters, modal logic
-└── README.md     # Project documentation
+├── index3.html    # Main HTML structure
+├── style3.css     # All styling and animations
+├── script3.js     # Recipe data, filters, modal logic
+└── README(recipe finder).md     # Project documentation
 ```
 
 ---
@@ -65,17 +58,6 @@ cd recipe-finder
 open index.html        # macOS
 start index.html       # Windows
 ```
-
----
-
-## 🎓 Internship Details
-
-| Field | Details |
-|---|---|
-| Intern ID | CITS1125 |
-| Domain | Frontend Web Development |
-| Project No. | 2 of 4 |
-| Project Title | Recipe Finder Dashboard |
 
 ---
 

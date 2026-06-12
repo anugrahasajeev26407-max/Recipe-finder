@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forkly – Recipe Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style3.css"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">🍴 Forkly</div>
+
+    <nav class="nav">
+      <div class="nav-label">Browse</div>
+      <a class="nav-item active" data-filter="all">All Recipes</a>
+      <a class="nav-item" data-filter="breakfast">Breakfast</a>
+      <a class="nav-item" data-filter="lunch">Lunch</a>
+      <a class="nav-item" data-filter="dinner">Dinner</a>
+      <a class="nav-item" data-filter="dessert">Dessert</a>
+      <a class="nav-item" data-filter="snack">Snacks</a>
+    </nav>
+
+    <div class="nav-label" style="margin-top:24px">Diet</div>
+    <div class="diet-filters">
+      <label class="chip-check"><input type="checkbox" value="vegan"/> Vegan</label>
+      <label class="chip-check"><input type="checkbox" value="vegetarian"/> Vegetarian</label>
+      <label class="chip-check"><input type="checkbox" value="glutenfree"/> Gluten-Free</label>
+      <label class="chip-check"><input type="checkbox" value="highprotein"/> High Protein</label>
+    </div>
+
+    <div class="nav-label" style="margin-top:24px">Max Time</div>
+    <div class="time-filter">
+      <input type="range" id="timeSlider" min="10" max="120" value="120" step="5"/>
+      <span id="timeLabel">Any time</span>
+    </div>
+
+    <div class="sidebar-footer">
+      <span id="resultCount">12 recipes</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search recipes or ingredients…"/>
+        <button class="clear-btn" id="clearBtn">✕</button>
+      </div>
+      <div class="sort-wrap">
+        <label>Sort by</label>
+        <select id="sortSelect">
+          <option value="default">Featured</option>
+          <option value="time">Quickest</option>
+          <option value="rating">Top Rated</option>
+          <option value="calories">Lowest Cal</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <div class="hero" id="heroBanner">
+      <div class="hero-text">
+        <div class="hero-tag">Recipe of the Day</div>
+        <h1 class="hero-title">Creamy Tuscan Pasta</h1>
+        <p class="hero-desc">Sun-dried tomatoes, spinach & a luxurious garlic cream sauce — ready in 25 minutes.</p>
+        <button class="hero-btn" onclick="openModal(0)">View Recipe →</button>
+      </div>
+      <div class="hero-emoji">🍝</div>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid-header">
+      <h2 class="section-title">All Recipes</h2>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">🥗</div>
+      <p>No recipes match your filters.</p>
+      <button onclick="resetAll()">Clear filters</button>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-emoji" id="modalEmoji"></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-sections">
+          <div>
+            <h3>Ingredients</h3>
+            <ul class="ingredient-list" id="modalIngredients"></ul>
+          </div>
+          <div>
+            <h3>Steps</h3>
+            <ol class="steps-list" id="modalSteps"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script3.js"></script>
+</body>
+</html>
